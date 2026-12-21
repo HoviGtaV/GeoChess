@@ -1,4 +1,11 @@
-> **Current status (19 Nov 2026): v6 chunk 1 is done.** New contributors (and their AI assistants): read
+> **Current status (25 Nov 2026): v7 chunk 2 is done.** Read [`CHUNK2_HANDOFF.md`](CHUNK2_HANDOFF.md)
+> (plus [`CLAUDE.md`](CLAUDE.md) and [`HANDOFF.md`](HANDOFF.md)) first. Chunk 2 calibrated the value head
+> (`ECE: 0.0308 -> 0.0036`), added batched PUCT MCTS (`scale_L_1M`: `50.6 -> 38.0 cp` lost on 300 `dev_d10`
+> positions), generated 80 Stockfish-labelled self-play games (`6,664` positions), ran AlphaZero-target
+> ablations (`v7_L_az_s0` value `ECE: 0.0342 -> 0.0186`), and distilled `L -> S` (`v7_S_distill_L`:
+> `67.9` vs `71.7 cp` on T1, `-3.79 cp [-5.98, -1.72]`).
+>
+> **Previous status (19 Nov 2026): v6 chunk 1 is done.** New contributors (and their AI assistants): read
 > [`CLAUDE.md`](CLAUDE.md) and [`HANDOFF.md`](HANDOFF.md) first. The rest of this README describes v5,
 > which is the base v6 builds on. Best v6 model: 49.2 cp lost/move on T1 vs 101.7 for v5; +1032 vs +680 Elo.
 
