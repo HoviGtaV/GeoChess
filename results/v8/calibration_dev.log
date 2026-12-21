@@ -1,0 +1,52 @@
+Loading dataset: data/v6/dev_d10 ...
+Loaded 22341 rows in 0.0s.
+
+Evaluating value calibration for 'C_value_s0' (runs/v6/C_value_s0/best.pt) ...
+Done in 9.33s.
+  MSE vs Stockfish: 0.0349 | MAE: 0.1379
+  MSE vs Game:      0.3324 | MAE: 0.4817
+  Pearson r:        0.8429 | Spearman rho: 0.8193
+  ECE vs Stockfish: 0.0307 | MCE: 0.0664
+  Sign accuracy:    89.8%
+
+Evaluating value calibration for 'att_hard_ray_s0' (runs/v6/att_hard_ray_s0/best.pt) ...
+Done in 10.21s.
+  MSE vs Stockfish: 0.0322 | MAE: 0.1336
+  MSE vs Game:      0.3230 | MAE: 0.4742
+  Pearson r:        0.8585 | Spearman rho: 0.8341
+  ECE vs Stockfish: 0.0308 | MCE: 0.0619
+  Sign accuracy:    90.7%
+
+Evaluating value calibration for 'v7_S_pure_sf' (runs/v7/v7_S_pure_sf/best.pt) ...
+Done in 11.70s.
+  MSE vs Stockfish: 0.0270 | MAE: 0.1216
+  MSE vs Game:      0.3667 | MAE: 0.4929
+  Pearson r:        0.8611 | Spearman rho: 0.8280
+  ECE vs Stockfish: 0.0036 | MCE: 0.0208
+  Sign accuracy:    89.5%
+
+Evaluating value calibration for 'scale_L_1M' (runs/v6/scale_L_1M/best.pt) ...
+Done in 206.20s.
+  MSE vs Stockfish: 0.0223 | MAE: 0.1116
+  MSE vs Game:      0.2808 | MAE: 0.4451
+  Pearson r:        0.9161 | Spearman rho: 0.8976
+  ECE vs Stockfish: 0.0342 | MCE: 0.0651
+  Sign accuracy:    96.1%
+
+Evaluating value calibration for 'v7_L_az_s0' (runs/v7/v7_L_az_s0/best.pt) ...
+Done in 207.21s.
+  MSE vs Stockfish: 0.0194 | MAE: 0.0995
+  MSE vs Game:      0.3107 | MAE: 0.4597
+  Pearson r:        0.9084 | Spearman rho: 0.8868
+  ECE vs Stockfish: 0.0186 | MCE: 0.0347
+  Sign accuracy:    95.7%
+
+Evaluating value calibration for 'v7_S_distill_L' (runs/v7/v7_S_distill_L/best.pt) ...
+Done in 10.37s.
+  MSE vs Stockfish: 0.0249 | MAE: 0.1146
+  MSE vs Game:      0.3256 | MAE: 0.4736
+  Pearson r:        0.8819 | Spearman rho: 0.8563
+  ECE vs Stockfish: 0.0182 | MCE: 0.0397
+  Sign accuracy:    92.6%
+
+Wrote full metrics to results/v8/calibration_dev.json
