@@ -1,0 +1,27 @@
+298 positions from 162 games
+policy     cp lost   46.7 [37.9, 56.1]  blunders  6.7%  0.012 s/move
+2ply       cp lost   54.4 [44.3, 65.5]  blunders  7.4%  3.335 s/move  vs policy +7.6 [-4.8, +20.5]
+  50/298  0.47 s/move
+  100/298  0.46 s/move
+  150/298  0.47 s/move
+  200/298  0.46 s/move
+  250/298  0.46 s/move
+mcts32     cp lost   38.5 [31.7, 45.8]  blunders  3.7%  0.459 s/move  vs policy -8.2 [-16.0, -0.9]
+  50/298  0.81 s/move
+  100/298  0.82 s/move
+  150/298  0.83 s/move
+  200/298  0.83 s/move
+  250/298  0.84 s/move
+mcts64     cp lost   38.6 [31.0, 47.0]  blunders  4.0%  0.840 s/move  vs policy -8.1 [-16.7, -0.2]
+  50/298  1.64 s/move
+  100/298  1.66 s/move
+  150/298  1.66 s/move
+  200/298  1.66 s/move
+  250/298  1.65 s/move
+mcts128    cp lost   42.5 [34.3, 51.7]  blunders  5.0%  1.655 s/move  vs policy -4.3 [-14.4, +5.8]
+  50/298  2.43 s/move
+  100/298  2.48 s/move
+  150/298  2.53 s/move
+  200/298  2.53 s/move
+  250/298  2.53 s/move
+mcts200    cp lost   36.9 [29.6, 44.7]  blunders  3.4%  2.536 s/move  vs policy -9.9 [-20.0, +0.0]

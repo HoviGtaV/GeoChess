@@ -1,0 +1,58 @@
+519 positions from 517 games
+policy     cp lost   46.4 [38.4, 54.9]  blunders  4.4%  0.013 s/move
+2ply       cp lost   50.8 [42.5, 60.5]  blunders  6.0%  3.220 s/move  vs policy +4.4 [-6.4, +15.7]
+  50/519  0.42 s/move
+  100/519  0.42 s/move
+  150/519  0.42 s/move
+  200/519  0.42 s/move
+  250/519  0.42 s/move
+  300/519  0.42 s/move
+  350/519  0.42 s/move
+  400/519  0.42 s/move
+  450/519  0.42 s/move
+  500/519  0.42 s/move
+mcts32     cp lost   39.9 [33.1, 47.6]  blunders  4.4%  0.422 s/move  vs policy -6.5 [-14.2, +1.1]
+  50/519  0.82 s/move
+  100/519  0.82 s/move
+  150/519  0.82 s/move
+  200/519  0.82 s/move
+  250/519  0.82 s/move
+  300/519  0.82 s/move
+  350/519  0.83 s/move
+  400/519  0.83 s/move
+  450/519  0.83 s/move
+  500/519  0.82 s/move
+mcts64     cp lost   42.3 [35.5, 49.3]  blunders  5.6%  0.824 s/move  vs policy -4.2 [-12.9, +3.6]
+  50/519  1.62 s/move
+  100/519  1.63 s/move
+  150/519  1.63 s/move
+  200/519  1.63 s/move
+  250/519  1.62 s/move
+  300/519  1.63 s/move
+  350/519  1.63 s/move
+  400/519  1.63 s/move
+  450/519  1.63 s/move
+  500/519  1.63 s/move
+mcts128    cp lost   38.0 [31.8, 44.3]  blunders  4.2%  1.633 s/move  vs policy -8.4 [-16.9, -0.7]
+  50/519  2.59 s/move
+  100/519  2.59 s/move
+  150/519  2.70 s/move
+  200/519  2.70 s/move
+  250/519  2.70 s/move
+  300/519  2.70 s/move
+  350/519  2.73 s/move
+  400/519  2.72 s/move
+  450/519  2.72 s/move
+  500/519  2.71 s/move
+mcts200    cp lost   38.5 [32.1, 45.4]  blunders  4.8%  2.707 s/move  vs policy -7.9 [-17.2, +0.5]
+  50/519  5.34 s/move
+  100/519  5.41 s/move
+  150/519  5.44 s/move
+  200/519  5.38 s/move
+  250/519  5.35 s/move
+  300/519  5.32 s/move
+  350/519  5.31 s/move
+  400/519  5.33 s/move
+  450/519  5.34 s/move
+  500/519  5.33 s/move
+mcts400    cp lost   41.4 [34.8, 48.8]  blunders  6.2%  5.336 s/move  vs policy -5.0 [-14.9, +3.9]

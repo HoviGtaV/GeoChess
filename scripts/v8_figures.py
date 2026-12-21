@@ -38,7 +38,15 @@ plt.rcParams.update({
 })
 
 
+SLIDE = "--slide" in sys.argv  # bigger type, saved as *_slide.png for the deck
+if SLIDE:
+    plt.rcParams.update({"font.size": 13, "axes.titlesize": 14, "xtick.labelsize": 12,
+                         "ytick.labelsize": 12, "axes.labelsize": 12.5})
+
+
 def _save(fig, name):
+    if SLIDE:
+        name = name.replace(".png", "_slide.png")
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / name)
     plt.close(fig)
@@ -264,24 +272,29 @@ def search(path="results/v8/search_scaling_t1_L.json", tag="t1"):
     ys = [v["cp_loss"]["mean"] for _, v in mcts]
     ax.fill_between(xs, [v["cp_loss"]["lo"] for _, v in mcts],
                     [v["cp_loss"]["hi"] for _, v in mcts], color=SERIES[0], alpha=0.12, lw=0)
-    ax.plot(xs, ys, color=SERIES[0], lw=2, marker="o", ms=7, mec=SURFACE, mew=2,
-            label="PUCT MCTS")
+    ax.plot(xs, ys, color=SERIES[0], lw=2, marker="o", ms=7, mec=SURFACE, mew=2)
     for n, v in mcts:
         ax.annotate(f"{1000 * v['sec_per_move']:.0f} ms", (n, v["cp_loss"]["mean"]),
-                    xytext=(0, 9), textcoords="offset points", ha="center", fontsize=8,
+                    xytext=(0, -15), textcoords="offset points", ha="center", fontsize=8,
                     color=INK2)
+    ax.annotate("PUCT MCTS", (xs[-1], ys[-1]), xytext=(10, 0), textcoords="offset points",
+                va="center", fontsize=9.5, color=INK)
     pol = b["policy"]["cp_loss"]["mean"]
-    ax.axhline(pol, color=SERIES[1], lw=2, label=f"raw policy ({pol:.1f})")
+    ax.axhline(pol, color=SERIES[1], lw=2)
+    ax.text(xs[0], pol + 0.6, f"raw policy {pol:.1f}", fontsize=9, color=INK, va="bottom")
     if "2ply" in b:
         tp = b["2ply"]["cp_loss"]["mean"]
-        ax.axhline(tp, color=SERIES[7], lw=2, ls=(0, (5, 3)), label=f"2-ply search ({tp:.1f})")
+        ax.axhline(tp, color=SERIES[7], lw=2, ls=(0, (5, 3)))
+        ax.text(xs[0], tp + 0.6, f"2-ply search {tp:.1f}", fontsize=9, color=INK, va="bottom")
     ax.set_xscale("log")
     ax.set_xticks(xs, [str(n) for n in xs])
     ax.minorticks_off()
+    ax.set_xlim(xs[0] / 1.25, xs[-1] * 1.9)
     ax.set_xlabel("MCTS simulations per move (log scale; labels = CPU time per move)")
     ax.set_ylabel("centipawns lost per move")
     ax.set_title("Search budget vs move quality")
-    ax.legend(loc="upper right", fontsize=9)
+    lo_y, hi_y = ax.get_ylim()
+    ax.set_ylim(lo_y, hi_y + 0.12 * (hi_y - lo_y))
     keys = ["2ply"] * ("2ply" in b) + [f"mcts{n}" for n in xs]
     labels = ["2-ply"] * ("2ply" in b) + [f"N={n}" for n in xs]
     d = [b[k]["paired_vs_policy"]["cp_loss"] for k in keys]
@@ -292,14 +305,15 @@ def search(path="results/v8/search_scaling_t1_L.json", tag="t1"):
         ax2.scatter([di["mean"]], [yi], s=46, color=color, ec=SURFACE, lw=2, zorder=3)
         ax2.text(di["hi"] + 0.6, yi, f"{di['mean']:+.1f}", va="center", fontsize=9, color=INK)
     ax2.axvline(0, color="#9c9c9c", lw=1)
+    ax2.set_xlim(min(x["lo"] for x in d) - 2, max(x["hi"] for x in d) + 6)
     ax2.set_yticks(yy, labels)
     ax2.grid(axis="y", visible=False)
     ax2.set_xlabel("change in cp lost vs raw policy (paired, 95% CI; left = better)")
     ax2.set_title("Paired difference vs the raw policy")
-    fig.suptitle(f"Search scaling, scale_L_1M on {data['rows']} {tag.upper()} positions from "
+    fig.suptitle(f"Search scaling, scale_L_1M on {data['rows']} {'T1' if tag == 't1' else 'dev'} positions from "
                  f"{data['games']} games (c_puct {data['c_puct']})", x=0.01, ha="left",
                  fontsize=12, fontweight="bold")
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.subplots_adjust(left=0.07, right=0.98, top=0.85, bottom=0.13)
     _save(fig, f"search_scaling_{tag}.png")
 
 
@@ -339,6 +353,7 @@ def elo(path="results/v8/tournament_v8.json"):
 # --------------------------------------------------------------------------------------
 
 def main(argv):
+    argv = [a for a in argv if a != "--slide"]
     which = argv[0] if argv else "all"
     jobs = {
         "attention": lambda: (attention(layer=0), attention(layer=5)),

@@ -1,18 +1,62 @@
 [
- {"name": "Random moves", "spec": "random"},
- {"name": "Team v5", "spec": "v5:../../..:policy_v5.pt"},
- {"name": "v6 B soft targets", "spec": "v6:../../../runs/v6/B_soft_s0/best.pt:policy"},
- {"name": "v6 C soft + value", "spec": "v6:../../../runs/v6/C_value_s0/best.pt:policy"},
- {"name": "v6 hard_ray masks", "spec": "v6:../../../runs/v6/att_hard_ray_s0/best.pt:policy"},
- {"name": "v6 S 1M", "spec": "v6:../../../runs/v6/scale_S_1M/best.pt:policy"},
- {"name": "v6 M 1M", "spec": "v6:../../../runs/v6/scale_M_1M/best.pt:policy"},
- {"name": "v6 L 1M (policy)", "spec": "v6:../../../runs/v6/scale_L_1M/best.pt:policy"},
- {"name": "v6 L 1M (2-ply search)", "spec": "v6:../../../runs/v6/scale_L_1M/best.pt:search"},
- {"name": "v6 L 1M (MCTS N=64)", "spec": "v6:../../../runs/v6/scale_L_1M/best.pt:mcts:n=64:c=1.5"},
- {"name": "v7 S distilled from L", "spec": "v6:../../../runs/v7/v7_S_distill_L/best.pt:policy"},
- {"name": "v7 L AlphaZero fine-tune", "spec": "v6:../../../runs/v7/v7_L_az_s0/best.pt:policy"},
- {"name": "Stockfish, Elo 1350", "spec": "uci:../../../tools/stockfish/stockfish:elo=1350"},
- {"name": "Stockfish, Elo 1600", "spec": "uci:../../../tools/stockfish/stockfish:elo=1600"},
- {"name": "Stockfish, Elo 1800", "spec": "uci:../../../tools/stockfish/stockfish:elo=1800"},
- {"name": "Stockfish, Elo 2000", "spec": "uci:../../../tools/stockfish/stockfish:elo=2000"}
+ {
+  "name": "Random moves",
+  "spec": "random"
+ },
+ {
+  "name": "Team v5",
+  "spec": "v5:../../..:policy_v5.pt"
+ },
+ {
+  "name": "v6 B soft targets",
+  "spec": "v6:../../../runs/v6/B_soft_s0/best.pt:policy"
+ },
+ {
+  "name": "v6 C soft + value",
+  "spec": "v6:../../../runs/v6/C_value_s0/best.pt:policy"
+ },
+ {
+  "name": "v6 hard_ray masks",
+  "spec": "v6:../../../runs/v6/att_hard_ray_s0/best.pt:policy"
+ },
+ {
+  "name": "v6 S 1M",
+  "spec": "v6:../../../runs/v6/scale_S_1M/best.pt:policy"
+ },
+ {
+  "name": "v6 M 1M",
+  "spec": "v6:../../../runs/v6/scale_M_1M/best.pt:policy"
+ },
+ {
+  "name": "v6 L 1M (policy)",
+  "spec": "v6:../../../runs/v6/scale_L_1M/best.pt:policy"
+ },
+ {
+  "name": "v6 L 1M (MCTS N=64)",
+  "spec": "v6:../../../runs/v6/scale_L_1M/best.pt:mcts:n=64:c=1.5"
+ },
+ {
+  "name": "v7 S distilled from L",
+  "spec": "v6:../../../runs/v7/v7_S_distill_L/best.pt:policy"
+ },
+ {
+  "name": "v7 L AlphaZero fine-tune",
+  "spec": "v6:../../../runs/v7/v7_L_az_s0/best.pt:policy"
+ },
+ {
+  "name": "Stockfish, Elo 1350",
+  "spec": "uci:../../../tools/stockfish/stockfish:elo=1350"
+ },
+ {
+  "name": "Stockfish, Elo 1600",
+  "spec": "uci:../../../tools/stockfish/stockfish:elo=1600"
+ },
+ {
+  "name": "Stockfish, Elo 1800",
+  "spec": "uci:../../../tools/stockfish/stockfish:elo=1800"
+ },
+ {
+  "name": "Stockfish, Elo 2000",
+  "spec": "uci:../../../tools/stockfish/stockfish:elo=2000"
+ }
 ]
