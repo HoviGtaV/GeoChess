@@ -6,6 +6,13 @@ from pathlib import Path
 import chess
 
 
+def _engine_options(a):
+    """v5 checkpoints in policy mode keep v5's Policy; v6/v7 or MCTS use V6Engine."""
+    if a.search == "policy":
+        return {"search": "policy"}
+    return {"search": a.search, "simulations": a.simulations, "c_puct": a.c_puct}
+
+
 def main():
     root = argparse.ArgumentParser(description="Geometry-aware legal next-move transformer")
     commands = root.add_subparsers(dest="command", required=True)
@@ -27,6 +34,11 @@ def main():
         command.add_argument("--checkpoint", type=Path, default=Path("checkpoints/policy_v5.pt"))
         command.add_argument("--device", default="cpu")
         command.add_argument("--threads", type=int, default=4)
+        if name in ("predict", "uci", "serve"):
+            command.add_argument("--search", default="policy", choices=["policy", "mcts"],
+                                 help="mcts needs a v6/v7 checkpoint with a value head")
+            command.add_argument("--simulations", type=int, default=64)
+            command.add_argument("--c-puct", type=float, default=1.5)
         if name == "predict":
             command.add_argument("--fen", default=chess.STARTING_FEN)
             command.add_argument("--top-k", type=int, default=5)
@@ -79,12 +91,13 @@ def main():
         import uvicorn
         from .api import create_app
 
-        uvicorn.run(create_app(a.checkpoint, a.device, a.threads), host=a.host, port=a.port)
+        app = create_app(a.checkpoint, a.device, a.threads, **_engine_options(a))
+        uvicorn.run(app, host=a.host, port=a.port)
         return
     else:
-        from .inference import Policy
+        from .v6_inference import load_engine
 
-        policy = Policy(a.checkpoint, a.device, a.threads)
+        policy = load_engine(a.checkpoint, a.device, a.threads, **_engine_options(a))
         if a.command == "uci":
             from .uci import serve_uci
 

@@ -35,7 +35,7 @@ def serve_uci(policy, source=None, sink=None):
         try:
             command = tokens[0]
             if command == "uci":
-                emit("id name Geometric Move Transformer 0.5")
+                emit("id name " + getattr(policy, "engine_name", "Geometric Move Transformer 0.5"))
                 emit("id author Chess Policy Project")
                 emit("uciok")
             elif command == "isready":
@@ -57,7 +57,9 @@ def serve_uci(policy, source=None, sink=None):
                         if parsed in board.legal_moves:
                             allowed.append(text)
                     move = next((x["uci"] for x in result["moves"] if x["uci"] in allowed), None)
-                emit("info string direct policy search_nodes=0")
+                nodes = result.get("search_nodes", 0)
+                mode = "mcts" if nodes else "direct policy"
+                emit(f"info string {mode} search_nodes={nodes}")
                 emit("bestmove " + (move or "0000"))
             elif command == "quit":
                 break
