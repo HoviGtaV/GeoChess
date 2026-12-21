@@ -12,6 +12,7 @@ Specs (used by tournament.py):
   llm:<ollama model>[:nolist]                  local LLM through Ollama
   v5:<chess_policy_v5 root>:<checkpoint.pt>[:<label>]   team's Chess Policy System (v3/v4/v5)
   v6:<checkpoint.pt>:policy|search[:k=6]       v6 models (GeoChess repo); search needs a value head
+  v6:<checkpoint.pt>:mcts[:n=64][:c=1.5]       PUCT MCTS (chess_policy.mcts, chunk 2 defaults)
   uci:<binary>:elo=<1350..2850>[:name=<label>] Stockfish at limited strength (0.1 s per move)
 
 Paths inside specs must not contain ':' (Windows drive letters): use relative paths.
@@ -128,7 +129,7 @@ class V5Player:
 class V6Player:
     """v6 checkpoint (or a v5-family one) from the GeoChess repo: policy or 2-ply search."""
 
-    def __init__(self, ckpt, mode="policy", k=6, name=None):
+    def __init__(self, ckpt, mode="policy", k=6, name=None, n=64, c=1.5):
         src = os.path.abspath(os.path.join(HERE, "..", "..", "..", "src"))
         if src not in sys.path:
             sys.path.insert(0, src)
@@ -139,8 +140,14 @@ class V6Player:
         self._search = search_choices
         self.model = load_any(ckpt)
         self.mode, self.k = mode, k
-        if mode == "search" and not self.model.config.value_head:
+        if mode in ("search", "mcts") and not self.model.config.value_head:
             raise ValueError("search needs a v6 model with a value head")
+        self.mcts = None
+        if mode == "mcts":
+            from chess_policy.mcts import MCTS, MCTSConfig
+            self.mcts = MCTS(self.model, torch.device("cpu"),
+                             MCTSConfig(simulations=n, c_puct=c, batch_size=4,
+                                        virtual_loss_weight=0.1, temperature=0.0))
         self.name = name or f"v6:{os.path.basename(os.path.dirname(ckpt))}:{mode}"
 
     @torch.no_grad()
@@ -149,7 +156,10 @@ class V6Player:
         b = self._collate([self._encode(board, validate=False)])
         logits = self.model(b["pieces"], b["geometry"], b["attacks"], b["legal"])["logits"][0]
         order = logits[: len(legal)].argsort(descending=True).tolist()
-        if self.mode == "search":
+        if self.mode == "mcts":
+            visits = self.mcts.search(board.copy())["visits"]
+            order = sorted(order, key=lambda j: -visits.get(legal[j].uci(), 0))
+        elif self.mode == "search":
             j = int(self._search(self.model, [board.fen()], [order], torch.device("cpu"), self.k)[0])
             order = [j] + [x for x in order if x != j]
         return _avoid_repeats(board, [legal[j] for j in order])
@@ -194,7 +204,8 @@ def make_player(spec):
     if kind == "v6":
         ckpt, mode, *rest = rest.split(":")
         opts = dict(p.split("=", 1) for p in rest if "=" in p)
-        return V6Player(ckpt, mode, int(opts.get("k", 6)), opts.get("name"))
+        return V6Player(ckpt, mode, int(opts.get("k", 6)), opts.get("name"),
+                        int(opts.get("n", 64)), float(opts.get("c", 1.5)))
     if kind == "v5":
         root, ckpt, *name = rest.split(":")
         return V5Player(root, ckpt, name[0] if name else None)
