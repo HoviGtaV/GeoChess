@@ -343,7 +343,13 @@ def elo(path="results/v8/tournament_v8.json"):
     ax.set_yticks(y, [r["name"] for r in table])
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Elo relative to random moves (95% bootstrap interval)")
-    ax.set_title("Round-robin Elo pool")
+    by = {r["name"]: r["elo"] for r in table}
+    mcts = next((n for n in by if "MCTS" in n), None)
+    pol = next((n for n in by if "(policy)" in n), None)
+    title = "Round-robin Elo pool"
+    if mcts and pol:
+        title = f"MCTS adds {by[mcts] - by[pol]:+.0f} Elo to the best model (round robin, Random = 0)"
+    ax.set_title(title)
     lo = min(r["elo_lo"] for r in table)
     hi = max(r["elo_hi"] for r in table)
     ax.set_xlim(lo - 50, hi + 330)

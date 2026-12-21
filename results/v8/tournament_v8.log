@@ -1,0 +1,52 @@
+15 players, 8 openings, 1680 games
+50/1680 games, 6s
+100/1680 games, 18s
+150/1680 games, 244s
+200/1680 games, 284s
+250/1680 games, 314s
+300/1680 games, 342s
+350/1680 games, 912s
+400/1680 games, 1004s
+450/1680 games, 1072s
+500/1680 games, 1114s
+550/1680 games, 1837s
+600/1680 games, 1948s
+650/1680 games, 2000s
+700/1680 games, 2640s
+750/1680 games, 2837s
+800/1680 games, 2940s
+850/1680 games, 3054s
+900/1680 games, 3543s
+950/1680 games, 3644s
+1000/1680 games, 3896s
+1050/1680 games, 4090s
+1100/1680 games, 4197s
+1150/1680 games, 4551s
+1200/1680 games, 4663s
+1250/1680 games, 5113s
+1300/1680 games, 5227s
+1350/1680 games, 5476s
+1400/1680 games, 6827s
+1450/1680 games, 7737s
+1500/1680 games, 7855s
+1550/1680 games, 7988s
+1600/1680 games, 8149s
+1650/1680 games, 8331s
+1680/1680 games, 8470s
+
+player                              score       Elo (Random = 0)
+Stockfish, Elo 2000                 94.4%   +1222 [+1120, +1381]
+Stockfish, Elo 1800                 83.5%   +1007 [ +908, +1140]
+v6 L 1M (MCTS N=64)                 80.1%    +958 [ +862, +1097]
+Stockfish, Elo 1600                 69.6%    +829 [ +740,  +947]
+v7 L AlphaZero fine-tune            59.8%    +726 [ +627,  +843]
+v6 L 1M (policy)                    57.6%    +704 [ +610,  +804]
+Stockfish, Elo 1350                 55.4%    +682 [ +603,  +791]
+v6 M 1M                             53.8%    +667 [ +573,  +774]
+v7 S distilled from L               43.3%    +566 [ +485,  +665]
+v6 S 1M                             37.7%    +512 [ +425,  +619]
+v6 hard_ray masks                   32.4%    +458 [ +366,  +564]
+v6 B soft targets                   28.1%    +413 [ +327,  +521]
+v6 C soft + value                   28.1%    +413 [ +319,  +507]
+Team v5                             22.3%    +345 [ +258,  +446]
+Random moves                         3.8%      +0 [   +0,    +0]
